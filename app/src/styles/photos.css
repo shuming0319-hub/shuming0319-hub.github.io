@@ -1,0 +1,83 @@
+/* photos: plain, no frames */
+.photos {
+  display: flex;
+  gap: 12px;
+}
+.fr {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+.photos .fr img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 4px;
+}
+.trip .fr img,
+.reel .fr img {
+  aspect-ratio: 2/3;
+  object-fit: cover;
+}
+.sheet .photos {
+  width: 80%;
+}
+.sheet .photos:nth-child(2) {
+  margin: 16px 0 16px 20%;
+}
+.reel {
+  margin-top: clamp(56px, 7vw, 96px);
+}
+.swipe {
+  display: none;
+  font-size: 15px;
+  color: var(--deep);
+}
+.sm {
+  width: 78%;
+}
+.roll h3 + .cap {
+  margin: 8px 0 22px;
+  min-height: 0;
+  font-size: 18px;
+  font-weight: 400;
+}
+.roll {
+  align-items: center;
+  row-gap: clamp(70px, 9vw, 120px);
+}
+.kept2 {
+  margin: 26px 0;
+  padding-left: 16px;
+  border-left: 1.5px solid var(--ink);
+  font-size: 20px;
+  line-height: 1.35;
+}
+.lead {
+  margin-top: 6px !important;
+}
+.stats {
+  margin-top: 44px;
+  font-size: 16px;
+}
+.stats dl {
+  margin-top: 12px;
+}
+.stats dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1.5px solid var(--ink);
+  padding: 10px 0;
+}
+.stats dt {
+  font-style: normal;
+}
+.stats dd {
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--deep);
+}

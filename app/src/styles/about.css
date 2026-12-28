@@ -1,0 +1,109 @@
+/* about */
+.hand {
+  font:
+    400 21px/1.5 'Nothing You Could Do',
+    KaiTi,
+    STKaiti,
+    cursive;
+  color: var(--deep);
+}
+html[lang^='zh'] .hand {
+  font-size: 33px;
+  line-height: 1.3;
+}
+.hand .src {
+  font:
+    400 14px/1.4 'Inter Tight',
+    'Ming Han Serif',
+    sans-serif;
+  color: var(--ink);
+  opacity: 0.75;
+}
+.me {
+  position: relative;
+  width: min(330px, 84%);
+}
+.me .bub {
+  position: absolute;
+  right: -74px;
+  top: 26%;
+  width: 104px !important;
+  margin: 0;
+  overflow: visible;
+}
+.bub path {
+  fill: var(--bg);
+  stroke: var(--deep);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.bub text {
+  font-family: 'Nothing You Could Do', cursive;
+  font-size: 25px;
+  fill: var(--deep);
+}
+.hand .z {
+  font-family: inherit;
+}
+.story .who {
+  font-size: 18px;
+}
+html[lang^='zh'] .story h2 {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.story .pas {
+  font-size: 26px;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+html[lang^='zh'] .story .pas {
+  font-size: 42px;
+}
+.tri {
+  margin-top: 34px;
+}
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+}
+.words button {
+  font-size: 22px;
+}
+.says {
+  display: grid;
+  margin-top: 14px;
+}
+.says p {
+  grid-area: 1/1;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.says p.on {
+  visibility: visible;
+  opacity: 1;
+}
+.hand .src {
+  display: block;
+}
+.story p {
+  font-size: 20px;
+  line-height: 1.5;
+}
+.sea .photos {
+  margin-bottom: 22px;
+}
+.view .facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.view .facts dt {
+  font-style: normal;
+  color: var(--deep);
+}

@@ -1,0 +1,87 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fcfcfa, #11182a);
+  --ink: light-dark(#15191c, #edf3f7);
+  --deep: light-dark(#2a489b, #a9bcf7);
+  --lake: light-dark(#2a489b, #263f86);
+  --slot: light-dark(#f2f7fb, #1a2b39);
+  --hill: light-dark(#a9cc7a, #3b6b45);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6 .8' numOctaves='2' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .45 0 0 0 0 .42 0 1.5 0 0 -.62'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23p)' opacity='.1'/%3E%3C/svg%3E");
+  color: var(--ink);
+  font:
+    500 17px/1.5 'Inter Tight',
+    'Helvetica Neue',
+    Helvetica,
+    Arial,
+    'Ming Han Serif',
+    sans-serif;
+  overflow-x: clip;
+}
+.z {
+  font-family: 'Ming Han Serif', 'Songti SC', SimSun, serif;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+:focus-visible {
+  outline: 3px solid var(--deep);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+h1,
+h2,
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+h1,
+h2 {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(36px, 5vw, 68px);
+  max-width: 8.7em;
+}
+h2 {
+  font-size: clamp(32px, 3.7vw, 50px);
+}
+html[lang^='zh'] :is(h1, h2) {
+  letter-spacing: 0;
+  line-height: 1.22;
+}
+svg {
+  display: block;
+}
+main {
+  position: relative;
+}
+.in {
+  width: min(1240px, 100% - clamp(32px, 8vw, 112px));
+  margin-inline: auto;
+  position: relative;
+}
