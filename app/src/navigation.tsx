@@ -24,10 +24,13 @@ type LinkOptions = { section?: string; back?: boolean }
 type Navigation = {
   page: Page
   follow: (e: MouseEvent<HTMLAnchorElement>, to: Page | 'hi', options?: LinkOptions) => void
+  /** Scrolls up and forgets the saved place, so the page opens at its top next time. */
+  toTop: () => void
 }
-const NavigationContext = createContext<Navigation>({ page: 'home', follow: () => {} })
+const NavigationContext = createContext<Navigation>({ page: 'home', follow: () => {}, toTop: () => {} })
 export const NavigationProvider = NavigationContext
 export const usePage = () => useContext(NavigationContext).page
+export const useToTop = () => useContext(NavigationContext).toTop
 
 /** A place on a page, tied to the block the visitor is reading, since the two languages differ in length. */
 type Place = { block: number; offset: number } | 'top'
@@ -94,18 +97,28 @@ export function useNavigation(language: Language, onChange: () => void): Navigat
   const shown = useRef({ page, language })
   const places = useRef<Partial<Record<Page, Place>>>({})
   const next = useRef<LinkOptions>({})
+  const rising = useRef(false) // on the way to the top, so the places passed do not count
 
   useEffect(() => {
     history.scrollRestoration = 'manual'
     const change = () => setPage(pageInAddress())
     const remember = () => {
-      places.current[shown.current.page] = currentPlace()
+      if (scrollY <= 0) rising.current = false
+      if (!rising.current) places.current[shown.current.page] = currentPlace()
     }
+    const takeOver = () => {
+      if (!rising.current) return
+      rising.current = false
+      remember()
+    }
+    const takeOverEvents = ['wheel', 'touchstart', 'keydown', 'mousedown'] as const
+    takeOverEvents.forEach((name) => addEventListener(name, takeOver, { passive: true }))
     addEventListener('hashchange', change)
     addEventListener('scroll', remember, { passive: true })
     return () => {
       removeEventListener('hashchange', change)
       removeEventListener('scroll', remember)
+      takeOverEvents.forEach((name) => removeEventListener(name, takeOver))
     }
   }, [])
 
@@ -113,6 +126,7 @@ export function useNavigation(language: Language, onChange: () => void): Navigat
     const before = shown.current
     if (before.page === page && before.language === language) return
     shown.current = { page, language }
+    rising.current = false
 
     if (before.page !== page) {
       const { section, back } = next.current
@@ -143,6 +157,12 @@ export function useNavigation(language: Language, onChange: () => void): Navigat
     onChange()
   }, [page, language, onChange])
 
+  const toTop = () => {
+    rising.current = scrollY > 0
+    places.current[page] = 'top'
+    scrollTo({ top: 0 })
+  }
+
   const follow: Navigation['follow'] = (e, to, { section, back } = {}) => {
     if (e.metaKey || e.ctrlKey) return
     if (to === 'hi') {
@@ -151,13 +171,13 @@ export function useNavigation(language: Language, onChange: () => void): Navigat
     } else if (to === page) {
       e.preventDefault()
       if (section) byId(section)?.scrollIntoView()
-      else scrollTo({ top: 0 })
+      else toTop()
     } else {
       next.current = { section, back }
     }
   }
 
-  return { page, follow }
+  return { page, follow, toTop }
 }
 
 type PageLinkProps = Omit<ComponentProps<'a'>, 'href'> & { to: Page | 'hi' } & LinkOptions
