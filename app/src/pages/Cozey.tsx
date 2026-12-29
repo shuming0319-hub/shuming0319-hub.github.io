@@ -175,21 +175,18 @@ function HolidayCampaign() {
           image="garbo.jpg"
           alt="A smiling creator with curly dark hair sitting on a rug, with the title Garbo is Cozey for the Holidays"
           title="@garbo.zhu"
-          detail="Cozey for the Holidays"
         />
         <Post
           href="https://www.instagram.com/reel/DR7KpAFjYhN/"
           image="maca.jpg"
           alt="A creator sitting at a wooden table in a hand-decorated room"
           title="@hey.maca"
-          detail={<T en="A home made by hand" zh="亲手布置的家" />}
         />
         <Post
           href="https://www.instagram.com/reel/DSNL2GyDXTS/"
           image="joanna.jpg"
           alt="A creator in a yellow sweater arranging food, with the title Joanna is Cozey for the Holidays"
           title="@byjoannache"
-          detail={<T en="A studio for gathering" zh="用来相聚的工作室" />}
         />
       </div>
       <div className="stats">
