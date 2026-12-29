@@ -197,12 +197,7 @@ function Ideas() {
               zh="想象可以天马行空，产品必须真实：细节准确，每张图都保持一致。"
             />
           </p>
-          <blockquote>
-            “Rugs that match your life, and the mess that comes with it.”
-            <span className="n">
-              <T en="My caption for the rug launch" zh="我为地毯上新写的文案" />
-            </span>
-          </blockquote>
+          <blockquote>“Rugs that match your life, and the mess that comes with it.”</blockquote>
         </div>
         <div>
           <a className="post rugs" id="ai" href="https://www.instagram.com/p/DVoB6qNDUbv/">
