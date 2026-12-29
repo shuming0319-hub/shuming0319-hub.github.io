@@ -72,6 +72,17 @@ function CreatorCollab() {
           </p>
           <p className="who sub">
             <i>
+              <T en="What it was for" zh="内容目的" />
+            </i>
+          </p>
+          <p className="lead">
+            <T
+              en="Mostly branding: helping people get to know Cozey and feel at home with it."
+              zh="主要是做品牌，让更多人认识 Cozey、喜欢 Cozey。"
+            />
+          </p>
+          <p className="who sub">
+            <i>
               <T en="Who we spoke to" zh="人群定位" />
             </i>
           </p>
