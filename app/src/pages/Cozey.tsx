@@ -163,7 +163,9 @@ function CreatorCollab() {
 function HolidayCampaign() {
   return (
     <div className="even">
-      <h3>Cozey for the Holidays</h3>
+      <h3>
+        <T en="Holiday campaign" zh="节日 Campaign" />
+      </h3>
       <p>
         <T en="Three creators, celebrating in their own spaces." zh="三位达人，在自己的空间里过节。" />
       </p>
@@ -173,7 +175,7 @@ function HolidayCampaign() {
           image="garbo.jpg"
           alt="A smiling creator with curly dark hair sitting on a rug, with the title Garbo is Cozey for the Holidays"
           title="@garbo.zhu"
-          detail={<T en="Holiday campaign" zh="节日 Campaign" />}
+          detail="Cozey for the Holidays"
         />
         <Post
           href="https://www.instagram.com/reel/DR7KpAFjYhN/"
