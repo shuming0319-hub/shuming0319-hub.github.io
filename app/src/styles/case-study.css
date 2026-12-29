@@ -87,18 +87,6 @@ dd {
   max-width: 12em;
   margin-bottom: 56px;
 }
-.step b {
-  display: block;
-  font-size: 30px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  margin-bottom: 8px;
-}
-.step p {
-  font-weight: 400;
-  max-width: 27em;
-}
 .duo .cap {
   margin-bottom: 18px;
   font-size: 22px;
@@ -162,17 +150,6 @@ h3 {
 .truck {
   width: 100%;
 }
-.posts .ai {
-  margin: 18px 0 30px;
-  font-weight: 400;
-  max-width: 27em;
-}
-.ai b {
-  font-weight: 600;
-}
-.posts .set {
-  margin: 56px 0 18px;
-}
 .rugs {
   display: block;
   margin: 0 0 30px;
@@ -206,22 +183,6 @@ h3 {
   font-weight: 400;
   line-height: 1.5;
 }
-@media (min-width: 761px) {
-  .even {
-    display: flex;
-    flex-direction: column;
-  }
-  .posts .even .stats,
-  .posts .even .set {
-    margin-top: auto;
-  }
-  .even .stats {
-    padding-top: 44px;
-  }
-  .even .set {
-    padding-top: 56px;
-  }
-}
 .wf {
   margin: 0;
 }
@@ -241,17 +202,10 @@ h3 {
   display: block;
   font-weight: 600;
 }
-.ev {
-  margin-top: 30px;
-}
-.ev .n,
 .posts .big2 .n {
   font-size: 15px;
   letter-spacing: 0;
   margin-top: 0;
-}
-.trio .n {
-  font-size: 14px;
 }
 .big2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -284,11 +238,6 @@ h3 {
   font-size: 26px;
   letter-spacing: -0.02em;
   margin-top: 2px;
-}
-.more {
-  font-size: 15px;
-  font-weight: 400;
-  margin-top: 18px;
 }
 blockquote {
   margin: 28px 0 0;
@@ -423,6 +372,24 @@ main {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 2px 20px;
+}
+/* The company stands on the left with its work under it, off the people in the photo. The story starts lower. */
+.head .who {
+  margin-top: 14px;
+}
+.row.named .txt > .star:first-child {
+  margin-top: 0;
+}
+@media (min-width: 761px) {
+  .row.named {
+    align-items: start;
+  }
+  .head .art {
+    margin-top: 44px;
+  }
+  .named .txt {
+    padding-top: clamp(150px, 15vw, 230px);
+  }
 }
 .ttl .links {
   margin: 0;
