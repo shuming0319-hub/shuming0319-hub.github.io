@@ -8,6 +8,7 @@ import {
   type ComponentProps,
   type MouseEvent,
 } from 'react'
+import type { Language } from './language'
 
 export const pages = ['home', 'insta360', 'cozey', 'hobbies', 'about'] as const
 export type Page = (typeof pages)[number]
@@ -19,30 +20,50 @@ const pageInAddress = (): Page => {
   return pages.includes(name) ? name : 'home'
 }
 
+type LinkOptions = { section?: string; back?: boolean }
 type Navigation = {
   page: Page
-  follow: (e: MouseEvent<HTMLAnchorElement>, to: Page | 'hi', section?: string) => void
+  follow: (e: MouseEvent<HTMLAnchorElement>, to: Page | 'hi', options?: LinkOptions) => void
 }
 const NavigationContext = createContext<Navigation>({ page: 'home', follow: () => {} })
 export const NavigationProvider = NavigationContext
 
+/** A place on a page, tied to the block the visitor is reading, since the two languages differ in length. */
+type Place = { block: number; offset: number } | 'top'
+
+const blocks = () =>
+  [...document.querySelectorAll('.view [data-s]')].map((b) => b.getBoundingClientRect().top)
+
+const currentPlace = (): Place => {
+  if (scrollY <= 0) return 'top'
+  const tops = blocks()
+  const block = Math.max(0, tops.filter((top) => top < innerHeight / 2).length - 1)
+  return { block, offset: tops[block] }
+}
+
+const goTo = (place: Place) => {
+  const top = place === 'top' ? 0 : scrollY + blocks()[place.block] - place.offset
+  scrollTo({ top, behavior: 'instant' })
+}
+
 /**
  * Each page has its own address: #insta360, #cozey, #hobbies, #about. Anything else is the homepage.
- * A followed link opens at the top (or at a section); Back and Forward return to where the visitor was.
- * `onChange` runs after the new page is on screen and before it scrolls.
+ * A followed link opens at the top, or at a section. The browser's Back button, and links marked `back`,
+ * return to where the visitor was. Switching language keeps the place too.
+ * `onChange` runs once the new page is on screen and in position.
  */
-export function useNavigation(onChange: () => void): Navigation {
+export function useNavigation(language: Language, onChange: () => void): Navigation {
   const [page, setPage] = useState(pageInAddress)
-  const shown = useRef(page)
-  const positions = useRef<Partial<Record<Page, number>>>({})
-  const next = useRef<{ fresh: boolean; section?: string }>({ fresh: false })
-  const settling = useRef(false)
+  const shown = useRef({ page, language })
+  const places = useRef<Partial<Record<Page, Place>>>({})
+  const openedFromHome = useRef<Page>(null) // the page last opened from the homepage
+  const next = useRef<LinkOptions & { fresh?: boolean }>({})
 
   useEffect(() => {
     history.scrollRestoration = 'manual'
     const change = () => setPage(pageInAddress())
     const remember = () => {
-      if (!settling.current) positions.current[shown.current] = scrollY
+      places.current[shown.current.page] = currentPlace()
     }
     addEventListener('hashchange', change)
     addEventListener('scroll', remember, { passive: true })
@@ -53,21 +74,34 @@ export function useNavigation(onChange: () => void): Navigation {
   }, [])
 
   useLayoutEffect(() => {
-    if (shown.current === page) return
-    shown.current = page
-    settling.current = true
-    const { fresh, section } = next.current
-    next.current = { fresh: false }
+    const before = shown.current
+    if (before.page === page && before.language === language) return
+    shown.current = { page, language }
 
-    document.querySelector<HTMLElement>('.view')?.focus({ preventScroll: true })
+    if (before.page !== page) {
+      const { fresh, section, back } = next.current
+      next.current = {}
+      if (before.page === 'home') openedFromHome.current = page
+      document.querySelector<HTMLElement>('.view')?.focus({ preventScroll: true })
+
+      // "All stops": back to the same spot. Someone who has since moved on to another page, or who
+      // arrived there from outside, lands on that page's own stop instead.
+      const sameTrip = openedFromHome.current === before.page && places.current.home
+      const stop =
+        back && !sameTrip && document.querySelector(`.stop[href="#${before.page}"]`)?.closest('.leg')
+
+      goTo(fresh ? 'top' : (places.current[page] ?? 'top'))
+      if (stop) stop.scrollIntoView({ behavior: 'instant' })
+      if (section)
+        byId(section)?.scrollIntoView({ block: section === 'exp' ? 'start' : 'center', behavior: 'instant' })
+      places.current[page] = currentPlace()
+    } else {
+      goTo(places.current[page] ?? 'top')
+    }
     onChange()
-    scrollTo({ top: fresh ? 0 : (positions.current[page] ?? 0), behavior: 'instant' })
-    if (section)
-      byId(section)?.scrollIntoView({ block: section === 'exp' ? 'start' : 'center', behavior: 'instant' })
-    requestAnimationFrame(() => (settling.current = false))
-  }, [page, onChange])
+  }, [page, language, onChange])
 
-  const follow: Navigation['follow'] = (e, to, section) => {
+  const follow: Navigation['follow'] = (e, to, { section, back } = {}) => {
     if (e.metaKey || e.ctrlKey) return
     if (to === 'hi') {
       e.preventDefault()
@@ -77,17 +111,19 @@ export function useNavigation(onChange: () => void): Navigation {
       if (section) byId(section)?.scrollIntoView()
       else scrollTo({ top: 0 })
     } else {
-      next.current = { fresh: true, section }
+      next.current = { fresh: !back, section, back }
     }
   }
 
   return { page, follow }
 }
 
-type PageLinkProps = Omit<ComponentProps<'a'>, 'href'> & { to: Page | 'hi'; section?: string }
+type PageLinkProps = Omit<ComponentProps<'a'>, 'href'> & { to: Page | 'hi' } & LinkOptions
 
-/** A link inside the site. An element inside it marked data-section="ai" opens the page at that section instead. */
-export function PageLink({ to, section, onClick, ...rest }: PageLinkProps) {
+/**
+ * A link inside the site. `back` returns to where the visitor was instead of the top. An element inside it marked data-section="ai" opens the page at that section instead.
+ */
+export function PageLink({ to, section, back, onClick, ...rest }: PageLinkProps) {
   const { follow } = useContext(NavigationContext)
   return (
     <a
@@ -96,7 +132,7 @@ export function PageLink({ to, section, onClick, ...rest }: PageLinkProps) {
       onClick={(e) => {
         onClick?.(e)
         const inner = (e.target as Element).closest<HTMLElement>('[data-section]')
-        follow(e, to, inner?.dataset.section ?? section)
+        follow(e, to, { section: inner?.dataset.section ?? section, back })
       }}
     />
   )
