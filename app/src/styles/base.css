@@ -18,6 +18,7 @@
   min-width: 0;
 }
 html {
+  scroll-padding-top: 76px; /* room for the menu */
   scroll-behavior: smooth;
 }
 body {

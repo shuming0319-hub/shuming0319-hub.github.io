@@ -3,16 +3,19 @@
   min-height: 470px;
   z-index: 2;
 }
-.top {
-  z-index: 3;
+/* The menu stays in view. The negative top lets it slide up a little first, so it is slimmer once stuck. */
+.bar {
+  position: sticky;
+  top: -6px;
+  z-index: 5;
+  background: var(--bg);
 }
-header {
+.bar .in {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  padding-top: 18px;
-  position: relative;
-  z-index: 3;
+  padding: 18px 0 8px;
+  margin-bottom: -8px;
 }
 nav {
   display: flex;
@@ -88,6 +91,14 @@ h1 {
   margin-top: -6px;
 }
 @media (max-width: 760px) {
+  /* On a phone the row with the name slides away and the links stay. */
+  .bar {
+    top: -57px;
+  }
+  .bar .in {
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
   .lang {
     position: absolute;
     right: 0;

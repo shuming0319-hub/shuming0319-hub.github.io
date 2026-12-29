@@ -5,8 +5,8 @@ import { Image } from './Image'
 export function Header() {
   const { language, setLanguage } = useLanguage()
   return (
-    <div className="in top">
-      <header>
+    <header className="bar">
+      <div className="in">
         <nav aria-label="Main">
           <PageLink to="home">
             <Image name="memoji-chin.png" alt="" />
@@ -30,7 +30,7 @@ export function Header() {
             中文
           </button>
         </div>
-      </header>
-    </div>
+      </div>
+    </header>
   )
 }
