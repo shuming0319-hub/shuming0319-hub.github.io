@@ -58,7 +58,7 @@ export function Insta360() {
       <Image className="far hd co-i" name="insta-bg.jpg" alt="" />
 
       <section>
-        <div className="in row r" data-s="r">
+        <div className="in row r named" data-s="r">
           <div className="txt">
             <div className="ttl">
               <h2 className="co">Insta360</h2>

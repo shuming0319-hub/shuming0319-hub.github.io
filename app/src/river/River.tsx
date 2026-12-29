@@ -36,6 +36,7 @@ function createRiver({ main, canvas, svg }: Banks) {
 
   let points: Point[] = []
   let lake = 0
+  let width = 0
   let tide = 0
   let size = ''
   let at = 0 // where the boat is, as a step along the river
@@ -64,10 +65,13 @@ function createRiver({ main, canvas, svg }: Banks) {
     const b = points[Math.min(points.length - 1, step + 35)]
     const dx = (b.x - a.x) * way
     if (Math.abs(dx) > 40) bow = Math.sign(dx)
+    // On a phone the river runs along the edge. The whole boat stays on the screen.
+    const room = isPhone() ? 25 : 0
+    const x = Math.max(room, Math.min(here.x, width - room))
     const stroke = still ? 1.2 : at / 13
     boat.setAttribute(
       'transform',
-      `translate(${here.x} ${here.y}) scale(${bow} 1) rotate(${still ? 0 : Math.sin(stroke) * -2.5})`,
+      `translate(${x} ${here.y}) scale(${bow} 1) rotate(${still ? 0 : Math.sin(stroke) * -2.5})`,
     )
     rower.setAttribute('transform', `translate(-10 -10) rotate(${4 + 11 * Math.cos(stroke)})`)
     oar.setAttribute(
@@ -101,6 +105,7 @@ function createRiver({ main, canvas, svg }: Banks) {
     const route = findRoute(main, tide)
     points = route.points
     lake = route.lake
+    width = route.width
     // The mountain on Hobbies stands on the lake.
     const mountain = main.querySelector<HTMLElement>('.far:not(.hd)')
     if (mountain) mountain.style.top = `${lake - mountain.offsetHeight}px`
