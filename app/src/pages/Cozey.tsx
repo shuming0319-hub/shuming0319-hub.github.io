@@ -50,12 +50,12 @@ function Intro() {
           </p>
           <h3 className="case">
             <T
-              en="Nobody scrolls looking for a sofa."
+              en="When people picture a home, they’re picturing the life they want."
               zh={
                 <>
-                  没人刷手机，
+                  人们对家的期待和想象，
                   <wbr />
-                  是为了看沙发。
+                  其实是对理想生活的期待和想象。
                 </>
               }
             />
@@ -99,12 +99,12 @@ function Intro() {
           </p>
           <h3 className="case">
             <T
-              en="Show the life around the sofa."
+              en="Show that life, sofa included."
               zh={
                 <>
-                  拍沙发，
+                  把理想生活拍出来，
                   <wbr />
-                  也拍沙发旁边的生活。
+                  沙发就在里面。
                 </>
               }
             />
@@ -130,7 +130,7 @@ function People() {
             <T en="The people" zh="找人" />
           </p>
           <h3>
-            <T en="Ask someone who lives with it" zh="去问真正在用的人" />
+            <T en="Start with a real home" zh="从真实的家开始" />
           </h3>
           <p>
             <T
@@ -253,8 +253,8 @@ function Ideas() {
           </p>
           <p>
             <T
-              en="The scene can be a fantasy. The product has to stay real, with true details that match in every image."
-              zh="场景可以天马行空，产品必须真实：细节准确，每张图都保持一致。"
+              en="Imagination can run wild. The product has to stay real, with true details that match in every image."
+              zh="想象可以天马行空，产品必须真实：细节准确，每张图都保持一致。"
             />
           </p>
           <figure className="wf">
