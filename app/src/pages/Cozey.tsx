@@ -88,8 +88,8 @@ function CreatorCollab() {
           </p>
           <p className="lead">
             <T
-              en="Stay consistent, be authentic, and make it both beautiful and useful."
-              zh="保持一致，保持真诚，追求美的，也追求实用的。"
+              en="Stay consistent, be authentic, and make content that’s both beautiful and useful."
+              zh="保持一致，保持真诚，把内容做得又美又实用。"
             />
           </p>
           <p className="who sub">
