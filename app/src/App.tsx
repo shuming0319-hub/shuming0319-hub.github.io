@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useRef } from 'react'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { useLanguage } from './language'
@@ -21,13 +21,10 @@ const views: Record<Page, () => React.JSX.Element> = {
 export function App() {
   const river = useRef<RiverHandle>(null)
   const redrawRiver = useCallback(() => river.current?.redraw(), [])
-  const navigation = useNavigation(redrawRiver)
   const { language } = useLanguage()
+  const navigation = useNavigation(language, redrawRiver)
   const { page } = navigation
   const View = views[page]
-
-  // The words change length, so the river has to find its way round them again.
-  useEffect(redrawRiver, [language, redrawRiver])
 
   return (
     <NavigationProvider value={navigation}>

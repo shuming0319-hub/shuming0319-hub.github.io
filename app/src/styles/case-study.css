@@ -446,7 +446,7 @@ main {
     object-position: 100% 0;
   }
 }
-#exp {
+.leg {
   scroll-margin-top: 60px;
 }
 /* one action per row, text beside its proof */
