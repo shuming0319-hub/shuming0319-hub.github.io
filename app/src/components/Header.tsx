@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { T, useLanguage } from '../language'
-import { PageLink } from '../navigation'
+import { PageLink, usePage } from '../navigation'
 import { Image } from './Image'
+import { StopLinks } from './PageLinks'
 
 export function Header() {
   const { language, setLanguage } = useLanguage()
+  const page = usePage()
   const [over, setOver] = useState(false) // the page has moved under the menu
 
   useEffect(() => {
@@ -16,7 +18,7 @@ export function Header() {
 
   return (
     <header className={over ? 'bar over' : 'bar'}>
-      <div className="in">
+      <div className="in menu">
         <nav aria-label="Main">
           <PageLink to="home">
             <Image name="memoji-chin.png" alt="" />
@@ -41,6 +43,7 @@ export function Header() {
           </button>
         </div>
       </div>
+      {page !== 'home' && <StopLinks />}
     </header>
   )
 }

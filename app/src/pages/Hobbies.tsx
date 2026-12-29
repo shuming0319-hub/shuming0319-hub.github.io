@@ -1,6 +1,6 @@
 import { Listening } from '../components/Figures'
 import { Image } from '../components/Image'
-import { BackLinks, NextLinks } from '../components/PageLinks'
+import { NextLinks } from '../components/PageLinks'
 import { Photos } from '../components/Photos'
 import { T } from '../language'
 
@@ -8,7 +8,6 @@ export function Hobbies() {
   return (
     <>
       <Image className="far" name="dusk-wide.jpg" alt="" />
-      <BackLinks previous={{ to: 'cozey', label: 'Cozey' }} />
 
       <section>
         <div className="in" data-s="m">
@@ -115,7 +114,7 @@ export function Hobbies() {
         </div>
       </section>
 
-      <NextLinks previous={{ to: 'cozey', label: 'Cozey' }} />
+      <NextLinks />
     </>
   )
 }

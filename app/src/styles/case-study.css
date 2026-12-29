@@ -402,7 +402,7 @@ main {
   margin-top: 10px;
 }
 .hd {
-  top: 70px;
+  top: 96px; /* below the menu */
   bottom: auto;
   height: clamp(330px, 37vw, 760px);
   opacity: 0.4;
@@ -440,7 +440,7 @@ main {
 }
 @media (max-width: 760px) {
   .hd {
-    top: 98px;
+    top: 130px;
   }
   .co-i {
     object-position: 100% 0;

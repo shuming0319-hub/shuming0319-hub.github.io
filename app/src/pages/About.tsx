@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Handwriting } from '../components/Handwriting'
-import { BackLinks, NextLinks } from '../components/PageLinks'
+import { NextLinks } from '../components/PageLinks'
 import { Photos } from '../components/Photos'
 import { T } from '../language'
 
@@ -63,7 +63,6 @@ function Traits() {
 export function About() {
   return (
     <>
-      <BackLinks />
       <section>
         <div className="in row r" data-s="r">
           <div className="txt story">
@@ -181,10 +180,7 @@ export function About() {
         </div>
       </section>
 
-      <NextLinks
-        previous={{ to: 'home', label: <T en="Home" zh="首页" /> }}
-        next={{ to: 'insta360', label: 'Insta360' }}
-      />
+      <NextLinks />
     </>
   )
 }

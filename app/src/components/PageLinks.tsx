@@ -1,34 +1,61 @@
 import type { ReactNode } from 'react'
 import { T } from '../language'
-import { PageLink, type Page } from '../navigation'
+import { PageLink, usePage, type Page } from '../navigation'
 
-type Stop = { to: Page; label: ReactNode }
+/** The stops in the order of the river. */
+const stops: { to: Page; label: ReactNode }[] = [
+  { to: 'about', label: <T en="About me" zh="关于我" /> },
+  { to: 'insta360', label: 'Insta360' },
+  { to: 'cozey', label: 'Cozey' },
+  { to: 'hobbies', label: <T en="Hobbies" zh="爱好" /> },
+]
 
-/** Links at the top of a page, back towards the homepage. */
-export function BackLinks({ previous }: { previous?: Stop }) {
+const useNeighbours = () => {
+  const here = stops.findIndex((stop) => stop.to === usePage())
+  return { previous: stops[here - 1], next: stops[here + 1] }
+}
+
+/** The row under the menu that stays in view with it. A phone shows only the names of the stops. */
+export function StopLinks() {
+  const { previous, next } = useNeighbours()
   return (
-    <div className="in">
-      <PageLink className="back" to="home" back>
+    <div className="in along">
+      <PageLink to="home" back>
         ← {previous ? <T en="All stops" zh="返回首页" /> : <T en="Home" zh="返回首页" />}
       </PageLink>
       {previous && (
-        <>
-          <br />
-          <PageLink className="back up" to={previous.to}>
-            ← <T en={<>Previous stop: {previous.label}</>} zh={<>上一站：{previous.label}</>} />
-          </PageLink>
-        </>
+        <PageLink to={previous.to}>
+          ←{' '}
+          <span>
+            <span className="long">
+              <T en="Previous stop: " zh="上一站：" />
+            </span>
+            {previous.label}
+          </span>
+        </PageLink>
+      )}
+      {next && (
+        <PageLink className="on" to={next.to}>
+          <span>
+            <span className="long">
+              <T en="Next stop: " zh="下一站：" />
+            </span>
+            {next.label}
+          </span>{' '}
+          →
+        </PageLink>
       )}
     </div>
   )
 }
 
 /** Links at the bottom of a page, to the stops before and after it. */
-export function NextLinks({ previous, next }: { previous: Stop; next?: Stop }) {
+export function NextLinks() {
+  const { previous, next } = useNeighbours()
   return (
     <div className={next ? 'in next' : 'in next lft'}>
-      <PageLink className="prev" to={previous.to} back={previous.to === 'home'}>
-        ← {previous.label}
+      <PageLink className="prev" to={previous?.to ?? 'home'} back={!previous}>
+        ← {previous?.label ?? <T en="Home" zh="首页" />}
       </PageLink>
       {next && (
         <PageLink to={next.to}>

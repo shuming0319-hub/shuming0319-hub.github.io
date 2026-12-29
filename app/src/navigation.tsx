@@ -27,6 +27,7 @@ type Navigation = {
 }
 const NavigationContext = createContext<Navigation>({ page: 'home', follow: () => {} })
 export const NavigationProvider = NavigationContext
+export const usePage = () => useContext(NavigationContext).page
 
 /** A place on a page, tied to the block the visitor is reading, since the two languages differ in length. */
 type Place = { block: number; offset: number } | 'top'
@@ -45,6 +46,13 @@ const goTo = (place: Place) => {
   const top = place === 'top' ? 0 : scrollY + blocks()[place.block] - place.offset
   scrollTo({ top, behavior: 'instant' })
 }
+
+/** Whether the middle of the screen is on one of the two work stops of the homepage. */
+const amongWork = () =>
+  ['insta360', 'cozey'].some((name) => {
+    const leg = document.querySelector(`.stop[href="#${name}"]`)?.closest('.leg')?.getBoundingClientRect()
+    return leg && leg.top < innerHeight / 2 && leg.bottom > innerHeight / 2
+  })
 
 let lastWheel = 0
 addEventListener('wheel', () => (lastWheel = performance.now()), { passive: true })
@@ -76,15 +84,16 @@ const ignoreLeftoverScroll = () => {
 
 /**
  * Each page has its own address: #insta360, #cozey, #hobbies, #about. Anything else is the homepage.
- * A followed link opens at the top, or at a section. The browser's Back button, and links marked `back`,
- * return to where the visitor was. Switching language keeps the place too.
+ * However the visitor gets to a page, it opens where they left it, or at the top the first time. A link to a
+ * section opens at that section, and a link to the current page goes to its top. Switching language keeps the
+ * place too.
  * `onChange` runs once the new page is on screen and in position.
  */
 export function useNavigation(language: Language, onChange: () => void): Navigation {
   const [page, setPage] = useState(pageInAddress)
   const shown = useRef({ page, language })
   const places = useRef<Partial<Record<Page, Place>>>({})
-  const next = useRef<LinkOptions & { fresh?: boolean }>({})
+  const next = useRef<LinkOptions>({})
 
   useEffect(() => {
     history.scrollRestoration = 'manual'
@@ -106,7 +115,7 @@ export function useNavigation(language: Language, onChange: () => void): Navigat
     shown.current = { page, language }
 
     if (before.page !== page) {
-      const { fresh, section, back } = next.current
+      const { section, back } = next.current
       next.current = {}
       places.current[before.page] ??= 'top' // left without scrolling
       document.querySelector<HTMLElement>('.view')?.focus({ preventScroll: true })
@@ -118,10 +127,14 @@ export function useNavigation(language: Language, onChange: () => void): Navigat
         !places.current.home &&
         document.querySelector(`.stop[href="#${before.page}"]`)?.closest('.leg')
 
-      goTo(fresh ? 'top' : (places.current[page] ?? 'top'))
+      goTo(places.current[page] ?? 'top')
       if (stop) stop.scrollIntoView({ behavior: 'instant' })
-      if (section)
-        byId(section)?.scrollIntoView({ block: section === 'exp' ? 'start' : 'center', behavior: 'instant' })
+      if (section === 'exp') {
+        // "My experience" keeps the saved spot if it was already among the work stops.
+        if (!places.current.home || !amongWork()) byId('exp')?.scrollIntoView({ behavior: 'instant' })
+      } else if (section) {
+        byId(section)?.scrollIntoView({ block: 'center', behavior: 'instant' })
+      }
       places.current[page] = currentPlace()
       ignoreLeftoverScroll()
     } else {
@@ -140,7 +153,7 @@ export function useNavigation(language: Language, onChange: () => void): Navigat
       if (section) byId(section)?.scrollIntoView()
       else scrollTo({ top: 0 })
     } else {
-      next.current = { fresh: !back, section, back }
+      next.current = { section, back }
     }
   }
 
@@ -150,7 +163,8 @@ export function useNavigation(language: Language, onChange: () => void): Navigat
 type PageLinkProps = Omit<ComponentProps<'a'>, 'href'> & { to: Page | 'hi' } & LinkOptions
 
 /**
- * A link inside the site. `back` returns to where the visitor was instead of the top. An element inside it marked data-section="ai" opens the page at that section instead.
+ * A link inside the site. With `back`, a visitor who has not seen the homepage yet lands on the stop of the page
+ * they came from. An element inside the link marked data-section="ai" opens the page at that section.
  */
 export function PageLink({ to, section, back, onClick, ...rest }: PageLinkProps) {
   const { follow } = useContext(NavigationContext)
