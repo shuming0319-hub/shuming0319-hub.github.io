@@ -3,12 +3,25 @@
   min-height: 470px;
   z-index: 2;
 }
-/* The menu stays in view. The negative top lets it slide up a little first, so it is slimmer once stuck. */
+/* The whole menu stays in view. Once the page moves under it, the bottom edge fades out softly. */
 .bar {
   position: sticky;
-  top: -6px;
+  top: 0;
   z-index: 5;
-  background: var(--bg);
+  background: var(--paper);
+}
+.bar::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 22px;
+  background: linear-gradient(var(--bg), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.bar.over::after {
+  opacity: 1;
 }
 .bar .in {
   display: flex;
@@ -91,13 +104,16 @@ h1 {
   margin-top: -6px;
 }
 @media (max-width: 760px) {
-  /* On a phone the row with the name slides away and the links stay. */
+  html {
+    scroll-padding-top: 104px;
+  }
+  /* Two rows on a phone. The space above them slides away. */
   .bar {
-    top: -57px;
+    top: -8px;
   }
   .bar .in {
-    padding-bottom: 0;
-    margin-bottom: 0;
+    padding-bottom: 2px;
+    margin-bottom: -2px;
   }
   .lang {
     position: absolute;

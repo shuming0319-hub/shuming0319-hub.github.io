@@ -46,6 +46,34 @@ const goTo = (place: Place) => {
   scrollTo({ top, behavior: 'instant' })
 }
 
+let lastWheel = 0
+addEventListener('wheel', () => (lastWheel = performance.now()), { passive: true })
+
+/**
+ * A trackpad or mouse can keep coasting after a flick. Without this, clicking a link near the bottom of a
+ * page while it still coasts carries the movement over, and the next page opens part of the way down.
+ * The coasting has ended once there is a short pause.
+ */
+const ignoreLeftoverScroll = () => {
+  if (performance.now() - lastWheel > 150) return
+  const { scrollY: top } = window
+  const latest = performance.now() + 1500
+  const hold = (e: WheelEvent) => {
+    if (e.cancelable) e.preventDefault()
+  }
+  const keep = () => {
+    const now = performance.now()
+    if (now - lastWheel > 300 || now > latest) {
+      removeEventListener('wheel', hold)
+      return
+    }
+    if (Math.abs(scrollY - top) > 1) scrollTo({ top, behavior: 'instant' })
+    requestAnimationFrame(keep)
+  }
+  addEventListener('wheel', hold, { passive: false })
+  requestAnimationFrame(keep)
+}
+
 /**
  * Each page has its own address: #insta360, #cozey, #hobbies, #about. Anything else is the homepage.
  * A followed link opens at the top, or at a section. The browser's Back button, and links marked `back`,
@@ -56,7 +84,6 @@ export function useNavigation(language: Language, onChange: () => void): Navigat
   const [page, setPage] = useState(pageInAddress)
   const shown = useRef({ page, language })
   const places = useRef<Partial<Record<Page, Place>>>({})
-  const openedFromHome = useRef<Page>(null) // the page last opened from the homepage
   const next = useRef<LinkOptions & { fresh?: boolean }>({})
 
   useEffect(() => {
@@ -81,20 +108,22 @@ export function useNavigation(language: Language, onChange: () => void): Navigat
     if (before.page !== page) {
       const { fresh, section, back } = next.current
       next.current = {}
-      if (before.page === 'home') openedFromHome.current = page
+      places.current[before.page] ??= 'top' // left without scrolling
       document.querySelector<HTMLElement>('.view')?.focus({ preventScroll: true })
 
-      // "All stops": back to the same spot. Someone who has since moved on to another page, or who
-      // arrived there from outside, lands on that page's own stop instead.
-      const sameTrip = openedFromHome.current === before.page && places.current.home
+      // "All stops" goes back to the spot where the visitor left the homepage. Someone who opened this page
+      // straight from a link has no such spot, and lands on the page's own stop.
       const stop =
-        back && !sameTrip && document.querySelector(`.stop[href="#${before.page}"]`)?.closest('.leg')
+        back &&
+        !places.current.home &&
+        document.querySelector(`.stop[href="#${before.page}"]`)?.closest('.leg')
 
       goTo(fresh ? 'top' : (places.current[page] ?? 'top'))
       if (stop) stop.scrollIntoView({ behavior: 'instant' })
       if (section)
         byId(section)?.scrollIntoView({ block: section === 'exp' ? 'start' : 'center', behavior: 'instant' })
       places.current[page] = currentPlace()
+      ignoreLeftoverScroll()
     } else {
       goTo(places.current[page] ?? 'top')
     }

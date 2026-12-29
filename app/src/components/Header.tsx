@@ -1,11 +1,21 @@
+import { useEffect, useState } from 'react'
 import { T, useLanguage } from '../language'
 import { PageLink } from '../navigation'
 import { Image } from './Image'
 
 export function Header() {
   const { language, setLanguage } = useLanguage()
+  const [over, setOver] = useState(false) // the page has moved under the menu
+
+  useEffect(() => {
+    const check = () => setOver(scrollY > 8)
+    check()
+    addEventListener('scroll', check, { passive: true })
+    return () => removeEventListener('scroll', check)
+  }, [])
+
   return (
-    <header className="bar">
+    <header className={over ? 'bar over' : 'bar'}>
       <div className="in">
         <nav aria-label="Main">
           <PageLink to="home">
