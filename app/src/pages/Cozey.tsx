@@ -251,6 +251,12 @@ function Ideas() {
               zh="我主导测试 AI 平台，引入 ComfyUI，建立内容生产规范。于是地毯能和打翻的抹茶配成一色，门店也能挂满灯笼。"
             />
           </p>
+          <p>
+            <T
+              en="The scene can be a fantasy. The product has to stay real, with true details that match in every image."
+              zh="场景可以天马行空，产品必须真实：细节准确，每张图都保持一致。"
+            />
+          </p>
           <figure className="wf">
             <Image
               name="workflow.jpg"
@@ -320,21 +326,27 @@ function Ideas() {
   )
 }
 
-function Shoots() {
+function Making() {
   return (
     <section className="posts act">
       <div className="in row r" data-s="r">
         <div className="tx">
           <p className="star">
-            <T en="The shoots" zh="动手拍" />
+            <T en="The making" zh="动手做" />
           </p>
           <h3>
-            <T en="On set" zh="实拍现场" />
+            <T en="Shoot it, or remix it" zh="自己拍，也会再创作" />
           </h3>
           <p>
             <T
-              en="I made videos from first idea to final cut, and helped make the bedroom launch ads. First weekend: 126% of the sales target."
-              zh="我独立完成过从想法到成片的视频，也协助产出卧室新品的投放素材，首周末达成销售目标的 126%。"
+              en="Some videos I shot and edited from scratch. Others I remixed from material we already had, to catch a trend."
+              zh="有些是我从头拍摄、剪辑的，有些是用现有素材再创作，追热点。"
+            />
+          </p>
+          <p>
+            <T
+              en="Before jumping on a trend, I ask one thing: does it fit our brand?"
+              zh="追热点之前，我会先问：这个热点适合我们品牌吗？"
             />
           </p>
         </div>
@@ -354,6 +366,12 @@ function Shoots() {
               detail={<T en="In-house shoot" zh="In-house 拍摄" />}
             />
           </div>
+          <p className="say">
+            <T
+              en="I helped make the bedroom launch ads. First weekend: 126% of the sales target."
+              zh="我协助产出卧室新品的投放素材，首周末达成销售目标的 126%。"
+            />
+          </p>
         </div>
       </div>
     </section>
@@ -502,7 +520,7 @@ export function Cozey() {
       <Intro />
       <People />
       <Ideas />
-      <Shoots />
+      <Making />
       <Stores />
       <Results />
       <NextLinks />

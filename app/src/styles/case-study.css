@@ -171,6 +171,9 @@ h3 {
 .wall img:first-child {
   grid-area: span 2 / span 2;
 }
+.grid + .say {
+  margin-top: 18px;
+}
 .rugs .n {
   font-size: 15px;
   letter-spacing: 0;
