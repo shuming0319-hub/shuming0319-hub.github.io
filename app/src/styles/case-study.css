@@ -37,36 +37,6 @@
 .big + p {
   margin-top: 6px;
 }
-details {
-  border-top: 1.5px solid var(--ink);
-  margin-top: 26px !important;
-}
-summary {
-  cursor: pointer;
-  min-height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  list-style: none;
-  font-weight: 600;
-}
-summary::-webkit-details-marker {
-  display: none;
-}
-summary::after {
-  content: '+';
-  font-size: 28px;
-  font-weight: 400;
-  line-height: 1;
-}
-details[open] summary::after {
-  content: '–';
-}
-details dl {
-  display: grid;
-  gap: 14px;
-  padding-bottom: 18px;
-}
 dt {
   font-style: italic;
 }
@@ -86,18 +56,6 @@ dd {
 .mid {
   max-width: 12em;
   margin-bottom: 56px;
-}
-.step b {
-  display: block;
-  font-size: 30px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  margin-bottom: 8px;
-}
-.step p {
-  font-weight: 400;
-  max-width: 27em;
 }
 .duo .cap {
   margin-bottom: 18px;
@@ -159,19 +117,11 @@ h3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px 10px;
 }
+.posts h3 + .grid {
+  margin-top: 14px;
+}
 .truck {
   width: 100%;
-}
-.posts .ai {
-  margin: 18px 0 30px;
-  font-weight: 400;
-  max-width: 27em;
-}
-.ai b {
-  font-weight: 600;
-}
-.posts .set {
-  margin: 56px 0 18px;
 }
 .rugs {
   display: block;
@@ -206,52 +156,16 @@ h3 {
   font-weight: 400;
   line-height: 1.5;
 }
-@media (min-width: 761px) {
-  .even {
-    display: flex;
-    flex-direction: column;
-  }
-  .posts .even .stats,
-  .posts .even .set {
-    margin-top: auto;
-  }
-  .even .stats {
-    padding-top: 44px;
-  }
-  .even .set {
-    padding-top: 56px;
-  }
-}
-.wf {
-  margin: 0;
-}
-.wf img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 4px;
-}
-.wf figcaption {
-  margin-top: 12px;
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.5;
-}
-.wf b {
-  display: block;
-  font-weight: 600;
-}
-.ev {
-  margin-top: 30px;
-}
-.ev .n,
 .posts .big2 .n {
   font-size: 15px;
   letter-spacing: 0;
   margin-top: 0;
 }
-.trio .n {
-  font-size: 14px;
+/* A landscape screenshot in a row of upright pictures */
+.post img[src*='workflow'] {
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: 0 0;
 }
 .big2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -284,11 +198,6 @@ h3 {
   font-size: 26px;
   letter-spacing: -0.02em;
   margin-top: 2px;
-}
-.more {
-  font-size: 15px;
-  font-weight: 400;
-  margin-top: 18px;
 }
 blockquote {
   margin: 28px 0 0;
@@ -423,6 +332,24 @@ main {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 2px 20px;
+}
+/* The company stands on the left with its work under it, off the people in the photo. The story starts lower. */
+.head .who {
+  margin-top: 14px;
+}
+.row.named .txt > .star:first-child {
+  margin-top: 0;
+}
+@media (min-width: 761px) {
+  .row.named {
+    align-items: start;
+  }
+  .head .art {
+    margin-top: 44px;
+  }
+  .named .txt {
+    padding-top: clamp(150px, 15vw, 230px);
+  }
 }
 .ttl .links {
   margin: 0;

@@ -109,7 +109,8 @@ function createRiver({ main, canvas, svg }: Banks) {
     // The mountain on Hobbies stands on the lake.
     const mountain = main.querySelector<HTMLElement>('.far:not(.hd)')
     if (mountain) mountain.style.top = `${lake - mountain.offsetHeight}px`
-    hull.setAttribute('transform', `scale(${isPhone() ? 0.31 : 0.66})`)
+    // Smaller in a narrow window, where the gap between the text and the pictures is tighter.
+    hull.setAttribute('transform', `scale(${isPhone() ? 0.31 : Math.min(0.66, innerWidth * 0.00052)})`)
     paint(canvas, route, tide, getComputedStyle(main.querySelector('#hi')!).backgroundColor)
     aim()
     at = goal

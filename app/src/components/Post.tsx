@@ -8,16 +8,16 @@ type PostProps = {
   image: ImageName
   alt: string
   title: ReactNode
-  detail: ReactNode
+  detail?: ReactNode
 }
 
-/** A piece of published work: picture, title and one line of detail. */
+/** A piece of published work: picture, title and, if it helps, one line of detail. */
 export function Post({ href, image, alt, title, detail }: PostProps) {
   const content = (
     <>
       <Image name={image} alt={alt} />
       <b>{title}</b>
-      <span className="n">{detail}</span>
+      {detail && <span className="n">{detail}</span>}
     </>
   )
   return href ? (

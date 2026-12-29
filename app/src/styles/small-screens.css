@@ -138,23 +138,12 @@
   .row.r .art {
     padding-left: 34px;
   }
-  /* The name comes first, then the work, then the story. The first two lines of the text are the name. */
-  .row.named {
+  .head {
     padding-left: 34px;
   }
-  .named .txt {
-    display: contents;
-  }
-  .named .txt > * {
-    order: 2;
-  }
-  .named .txt > :nth-child(-n + 2) {
-    order: 0;
-  }
-  .row.named .art {
-    order: 1;
+  .row.named .head .art {
     padding-left: 0;
-    margin: 28px 0 6px;
+    margin: 28px 0 40px;
   }
   .words {
     gap: 4px 12px;

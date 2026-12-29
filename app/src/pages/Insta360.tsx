@@ -59,7 +59,7 @@ export function Insta360() {
 
       <section>
         <div className="in row r named" data-s="r">
-          <div className="txt">
+          <div className="head">
             <div className="ttl">
               <h2 className="co">Insta360</h2>
               <p className="links">
@@ -70,7 +70,17 @@ export function Insta360() {
             <p className="who">
               <T en="Social Media Intern, June to September 2026" zh="Social Media Intern，2026.06–2026.09" />
             </p>
-
+            <div className="art truck">
+              <Post
+                href="https://www.instagram.com/reel/DfHv4SSiOau/"
+                image="pumpkin.jpg"
+                alt="A glowing carved pumpkin in a miniature haunted set with a red sky"
+                title={<T en="A toy truck in a tiny haunted world." zh="玩具卡车开进迷你万圣节。" />}
+                detail={<T en="With @bercine.lu, 146K views" zh="和 @bercine.lu 合作，播放 146K" />}
+              />
+            </div>
+          </div>
+          <div className="txt">
             <p className="star">
               <T en="Where it started" zh="故事的开始" />
             </p>
@@ -144,15 +154,6 @@ export function Insta360() {
                 zh="找到有爆款潜力的达人和点子，为官号和矩阵号 @insta360_vision 供稿，并参与矩阵号运营。既要提高曝光、带动种草，也要沉淀能长期使用的内容资产。"
               />
             </p>
-          </div>
-          <div className="art truck">
-            <Post
-              href="https://www.instagram.com/reel/DfHv4SSiOau/"
-              image="pumpkin.jpg"
-              alt="A glowing carved pumpkin in a miniature haunted set with a red sky"
-              title={<T en="A toy truck in a tiny haunted world." zh="玩具卡车开进迷你万圣节。" />}
-              detail={<T en="With @bercine.lu, 146K views" zh="和 @bercine.lu 合作，播放 146K" />}
-            />
           </div>
         </div>
       </section>
