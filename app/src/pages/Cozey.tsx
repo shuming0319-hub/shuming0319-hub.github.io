@@ -55,7 +55,7 @@ const steps = [
 function CreatorCollab() {
   return (
     <section>
-      <div className="in row r" data-s="r">
+      <div className="in row r named" data-s="r">
         <div className="txt">
           <div className="ttl">
             <h2 className="co">Cozey</h2>
@@ -320,7 +320,7 @@ function OwnWork() {
 function StoreOpenings() {
   return (
     <section>
-      <div className="in row r" data-s="r">
+      <div className="in row r named" data-s="r">
         <div className="txt">
           <p className="who">
             Cozey
