@@ -1,4 +1,5 @@
 import { useCallback, useRef } from 'react'
+import { BackToTop } from './components/BackToTop'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { useLanguage } from './language'
@@ -35,6 +36,7 @@ export function App() {
           <View />
         </div>
         <Footer home={page === 'home'} onAgain={() => river.current?.newWater()} />
+        <BackToTop />
       </main>
     </NavigationProvider>
   )

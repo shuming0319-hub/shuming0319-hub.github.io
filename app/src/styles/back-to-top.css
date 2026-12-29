@@ -1,0 +1,36 @@
+/* Same ink as the language switch, so it reads on the page and on the lake. */
+.to-top {
+  position: fixed;
+  right: max(16px, calc((100% - 1240px) / 2 - 64px));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s;
+}
+.to-top.shown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.to-top svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
