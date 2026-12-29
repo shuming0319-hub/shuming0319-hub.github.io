@@ -37,36 +37,6 @@
 .big + p {
   margin-top: 6px;
 }
-details {
-  border-top: 1.5px solid var(--ink);
-  margin-top: 26px !important;
-}
-summary {
-  cursor: pointer;
-  min-height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  list-style: none;
-  font-weight: 600;
-}
-summary::-webkit-details-marker {
-  display: none;
-}
-summary::after {
-  content: '+';
-  font-size: 28px;
-  font-weight: 400;
-  line-height: 1;
-}
-details[open] summary::after {
-  content: '–';
-}
-details dl {
-  display: grid;
-  gap: 14px;
-  padding-bottom: 18px;
-}
 dt {
   font-style: italic;
 }
@@ -147,6 +117,9 @@ h3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px 10px;
 }
+.posts h3 + .grid {
+  margin-top: 14px;
+}
 .truck {
   width: 100%;
 }
@@ -171,9 +144,6 @@ h3 {
 .wall img:first-child {
   grid-area: span 2 / span 2;
 }
-.grid + .say {
-  margin-top: 18px;
-}
 .rugs .n {
   font-size: 15px;
   letter-spacing: 0;
@@ -186,29 +156,16 @@ h3 {
   font-weight: 400;
   line-height: 1.5;
 }
-.wf {
-  margin: 0;
-}
-.wf img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 4px;
-}
-.wf figcaption {
-  margin-top: 12px;
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.5;
-}
-.wf b {
-  display: block;
-  font-weight: 600;
-}
 .posts .big2 .n {
   font-size: 15px;
   letter-spacing: 0;
   margin-top: 0;
+}
+/* A landscape screenshot in a row of upright pictures */
+.post img[src*='workflow'] {
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: 0 0;
 }
 .big2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));

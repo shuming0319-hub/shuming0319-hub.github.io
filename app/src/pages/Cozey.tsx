@@ -1,4 +1,3 @@
-import { HowItWorked } from '../components/HowItWorked'
 import { Image } from '../components/Image'
 import { NextLinks } from '../components/PageLinks'
 import { Post } from '../components/Post'
@@ -40,7 +39,9 @@ function Intro() {
               image="reveal.jpg"
               alt="A cream sectional sofa with pink and yellow cushions, with the words How is my Cozey couch holding up after 2 years?"
               title={<T en="New living room reveal, same sofa." zh="客厅焕新，沙发还是那张。" />}
-              detail={<T en="@tonsablush, paid partnership" zh="@tonsablush，付费合作" />}
+              detail={
+                <T en="@tonsablush, paid partnership, 34.1K likes" zh="@tonsablush，付费合作，获赞 34.1K" />
+              }
             />
           </div>
         </div>
@@ -138,78 +139,17 @@ function People() {
               zh="页面开头那张沙发，@tonsablush 用了两年，我们就问了问：现在怎么样？联系达人、想 hook、写 brief、审稿由我负责。"
             />
           </p>
-          <p className="big">34.1K</p>
           <p>
-            <T en="likes on that one video" zh="这一条视频的获赞" />
+            <T
+              en="I start with real customers, check the data in HypeAuditor, and leave room for their own words. One honest unboxing, from a customer with 4K followers, became a partnership."
+              zh="我先看真实用户，再用 HypeAuditor 验证数据，怎么说交给达人。一位 4K 粉丝用户的真实开箱，就这样变成了一次合作。"
+            />
           </p>
-          <HowItWorked
-            facts={[
-              {
-                label: <T en="The creator" zh="达人" />,
-                text: (
-                  <T en="A returning customer with about 150K followers." zh="约 150K 粉丝的真实老客。" />
-                ),
-              },
-              {
-                label: <T en="The story" zh="怎么讲的" />,
-                text: (
-                  <T
-                    en="Same sofa, new covers and a new rug, styled with other Cozey pieces."
-                    zh="沙发还是原来那张，换了沙发套和地毯，再搭配其他产品。"
-                  />
-                ),
-              },
-              {
-                label: <T en="How it spread" zh="如何放大" />,
-                text: (
-                  <T
-                    en="Syndicated, with paid support from the performance team. 170 comments, about 23% engagement by followers."
-                    zh="以 Syndicated 形式发布，Performance 团队付费放量。评论 170 条，互动率约 23%（按粉丝数计）。"
-                  />
-                ),
-              },
-            ]}
-          />
-          <HowItWorked
-            title={<T en="How I pick creators" zh="我怎么选达人" />}
-            facts={[
-              {
-                label: <T en="Start with real customers" zh="先看真实用户" />,
-                text: (
-                  <T
-                    en="An honest unboxing from a customer with 4K followers became a partnership."
-                    zh="一位 4K 粉丝用户的真实开箱，变成了一次合作。"
-                  />
-                ),
-              },
-              {
-                label: <T en="Then check the data" zh="再用数据验证" />,
-                text: (
-                  <T
-                    en="HypeAuditor for audience, performance and brand fit."
-                    zh="用 HypeAuditor 看受众、表现和品牌契合度。"
-                  />
-                ),
-              },
-              {
-                label: <T en="Leave room for the creator" zh="给达人留空间" />,
-                text: (
-                  <T
-                    en="I write a clear brief and leave the wording to them."
-                    zh="我把 brief 写清楚，怎么说交给达人。"
-                  />
-                ),
-              },
-            ]}
-          />
         </div>
         <div>
           <h3>
             <T en="Holiday campaign" zh="节日 Campaign" />
           </h3>
-          <p>
-            <T en="Three creators, celebrating in their own spaces." zh="三位达人，在自己的空间里过节。" />
-          </p>
           <div className="grid trio">
             <Post
               href="https://www.instagram.com/reel/DSXzZ6pkdcC/"
@@ -257,21 +197,12 @@ function Ideas() {
               zh="想象可以天马行空，产品必须真实：细节准确，每张图都保持一致。"
             />
           </p>
-          <figure className="wf">
-            <Image
-              name="workflow.jpg"
-              alt="ComfyUI workflow: a first frame of the lantern-lit Cozey storefront and a last frame of a red envelope in a sunset sky, both connected to a Kling 3.0 video node with a written shot prompt"
-            />
-            <figcaption>
-              <b>
-                <T en="How the Lunar New Year video was made" zh="农历新年视频是怎么做的" />
-              </b>
-              <T
-                en="First frame, last frame, and a prompt that reads like a shot list."
-                zh="一张首帧，一张尾帧，一段像分镜的 prompt。"
-              />
-            </figcaption>
-          </figure>
+          <blockquote>
+            “Rugs that match your life, and the mess that comes with it.”
+            <span className="n">
+              <T en="My caption for the rug launch" zh="我为地毯上新写的文案" />
+            </span>
+          </blockquote>
         </div>
         <div>
           <a className="post rugs" id="ai" href="https://www.instagram.com/p/DVoB6qNDUbv/">
@@ -284,33 +215,26 @@ function Ideas() {
               <T en="Dani Washable Rug launch" zh="Dani 可水洗地毯上新" />
             </b>
             <span className="n">
-              <T en="Made with AI: ComfyUI" zh="AI 制作：ComfyUI" />
-            </span>
-            <span className="say">
               <T
-                en="“Rugs that match your life, and the mess that comes with it.”"
-                zh="“Rugs that match your life, and the mess that comes with it.”"
-              />
-            </span>
-            <span className="say">
-              <T
-                en={
-                  <>
-                    <i>What I did:</i> concept, caption and AI images.
-                  </>
-                }
-                zh="我做的：创意、文案、AI 做图。"
+                en="Made with AI: ComfyUI. Concept, caption and images by me"
+                zh="AI 制作：ComfyUI。我负责创意、文案和做图"
               />
             </span>
           </a>
 
-          <div className="grid big2">
+          <div className="grid trio">
             <Post
               href="https://www.instagram.com/reel/DUrVcJQjSj7/"
               image="lunar.jpg"
               alt="A Cozey storefront at sunset with red lanterns and a red carpet"
               title={<T en="Lunar New Year" zh="农历新年" />}
               detail={<T en="Made with AI: ComfyUI + Kling" zh="AI 制作：ComfyUI + Kling" />}
+            />
+            <Post
+              image="workflow.jpg"
+              alt="ComfyUI workflow: a first frame of the lantern-lit Cozey storefront and a last frame of a red envelope in a sunset sky, both connected to a Kling 3.0 video node with a written shot prompt"
+              title={<T en="How that video was made" zh="这条视频是怎么做的" />}
+              detail={<T en="First frame, last frame, prompt" zh="首帧、尾帧、prompt" />}
             />
             <Post
               href="https://www.instagram.com/reel/DVWBjVXDdAL/"
@@ -349,6 +273,19 @@ function Making() {
               zh="追热点之前，我会先问：这个热点适合我们品牌吗？"
             />
           </p>
+          <p>
+            <T
+              en="I also wrote the briefs and coordinated teams for store openings in Vancouver, Calgary and Montreal. The process became a team template."
+              zh="温哥华、卡尔加里、蒙特利尔的门店开业，由我写 brief、协调内外部团队，流程也沉淀成了团队模版。"
+            />
+          </p>
+          <p className="big">532K+</p>
+          <p>
+            <T
+              en="plays on Instagram and Facebook for the Calgary opening, which we told as local news. 40.8% of reach came from non-followers."
+              zh="卡尔加里开业在 IG 与 FB 的总播放。我们把它当成本地新闻来讲，40.8% 的触达来自非粉丝。"
+            />
+          </p>
         </div>
         <div>
           <div className="grid big2">
@@ -363,87 +300,13 @@ function Making() {
               image="bedroom.jpg"
               alt="Two people in robes and towels reading on a bed in a wood-panelled room"
               title={<T en="Behind the bedroom shoot" zh="卧室新品拍摄花絮" />}
-              detail={<T en="In-house shoot" zh="In-house 拍摄" />}
+              detail={
+                <T
+                  en="I helped make the launch ads. First weekend: 126% of the sales target"
+                  zh="我协助产出投放素材，首周末达成销售目标的 126%"
+                />
+              }
             />
-          </div>
-          <p className="say">
-            <T
-              en="I helped make the bedroom launch ads. First weekend: 126% of the sales target."
-              zh="我协助产出卧室新品的投放素材，首周末达成销售目标的 126%。"
-            />
-          </p>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Stores() {
-  return (
-    <section className="posts act">
-      <div className="in row" data-s="l">
-        <div className="tx">
-          <p className="star">
-            <T en="The stores" zh="跑门店" />
-          </p>
-          <h3>
-            <T en="Howdy, Calgary" zh="你好，卡尔加里" />
-          </h3>
-          <p>
-            <T
-              en="We told the opening as Calgary’s local news."
-              zh="我们把开业当成卡尔加里的本地新闻来讲。"
-            />
-          </p>
-          <p className="big">532K+</p>
-          <p>
-            <T
-              en="plays on Instagram and Facebook, 40.8% of reach from non-followers"
-              zh="IG 与 FB 总播放，40.8% 的触达来自非粉丝"
-            />
-          </p>
-          <HowItWorked
-            facts={[
-              {
-                label: <T en="The scope" zh="范围" />,
-                text: (
-                  <T
-                    en="Store openings in Vancouver, Calgary and Montreal, from construction to opening day."
-                    zh="温哥华、卡尔加里、蒙特利尔门店开业，从建设到开业当天。"
-                  />
-                ),
-              },
-              {
-                label: <T en="What I did" zh="我做了什么" />,
-                text: (
-                  <T
-                    en="Wrote the briefs and coordinated internal and external teams."
-                    zh="撰写 brief，协调内外部团队。"
-                  />
-                ),
-              },
-              {
-                label: <T en="What stayed" zh="沉淀" />,
-                text: (
-                  <T
-                    en="Everything went live on time, and the process became a team template."
-                    zh="全部按时上线，流程沉淀为团队模版。"
-                  />
-                ),
-              },
-              {
-                label: <T en="Also" zh="另外" />,
-                text: (
-                  <a href="https://www.tiktok.com/@cozey/video/7608984097406340372">
-                    <T en="A store video with a photographer" zh="和摄影师合作的门店视频" />
-                  </a>
-                ),
-              },
-            ]}
-          />
-        </div>
-        <div>
-          <div className="grid big2">
             <Post
               href="https://www.instagram.com/p/DV3gsI3DdLX/"
               image="homeshow.jpg"
@@ -521,7 +384,6 @@ export function Cozey() {
       <People />
       <Ideas />
       <Making />
-      <Stores />
       <Results />
       <NextLinks />
     </>
