@@ -1,5 +1,5 @@
 import { Image } from '../components/Image'
-import { BackLinks, NextLinks } from '../components/PageLinks'
+import { NextLinks } from '../components/PageLinks'
 import { Post } from '../components/Post'
 import { Stats } from '../components/Stats'
 import { T } from '../language'
@@ -56,7 +56,6 @@ export function Insta360() {
   return (
     <>
       <Image className="far hd co-i" name="insta-bg.jpg" alt="" />
-      <BackLinks previous={{ to: 'about', label: <T en="About me" zh="关于我" /> }} />
 
       <section>
         <div className="in row r" data-s="r">
@@ -378,10 +377,7 @@ export function Insta360() {
         </div>
       </section>
 
-      <NextLinks
-        previous={{ to: 'about', label: <T en="About me" zh="关于我" /> }}
-        next={{ to: 'cozey', label: 'Cozey' }}
-      />
+      <NextLinks />
     </>
   )
 }

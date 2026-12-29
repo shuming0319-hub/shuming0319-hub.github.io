@@ -1,6 +1,6 @@
 import { HowItWorked } from '../components/HowItWorked'
 import { Image } from '../components/Image'
-import { BackLinks, NextLinks } from '../components/PageLinks'
+import { NextLinks } from '../components/PageLinks'
 import { Post } from '../components/Post'
 import { Stats } from '../components/Stats'
 import type { Photo } from '../components/Photos'
@@ -409,7 +409,6 @@ export function Cozey() {
   return (
     <>
       <Image className="far hd co-c" name="cozey-bed.jpg" alt="" />
-      <BackLinks previous={{ to: 'insta360', label: 'Insta360' }} />
       <CreatorCollab />
       <section className="posts">
         <div className="in" data-s="m">
@@ -435,10 +434,7 @@ export function Cozey() {
           </div>
         </div>
       </section>
-      <NextLinks
-        previous={{ to: 'insta360', label: 'Insta360' }}
-        next={{ to: 'hobbies', label: <T en="Hobbies" zh="爱好" /> }}
-      />
+      <NextLinks />
     </>
   )
 }

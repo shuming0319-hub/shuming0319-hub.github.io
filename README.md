@@ -30,4 +30,6 @@ in about a minute.
 
 - **New photo:** put it in `img/` and add its size to `app/src/data/images.ts`.
 - **New Chinese characters:** the build adds them to the font by itself (it downloads the original font once).
+- **Tab icon and shared-link picture:** the beanie is `app/brand/beanie.svg`. After changing it or the headline, build,
+  then run `node scripts/brand.mjs` in `app/`.
 - **New Chinese handwriting:** see `app/scripts/handwriting.py`.

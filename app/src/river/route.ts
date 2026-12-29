@@ -43,10 +43,9 @@ export function findRoute(main: HTMLElement, tide: number): Route {
     }
   } else {
     const x = W * (phone ? 0.78 : W < 1000 ? 0.7 : 0.5)
-    const top = phone ? 98 : 70
-    const backLinks = [...main.querySelectorAll('.back')].map((e) => e.getBoundingClientRect().bottom)
-    const y = phone ? Math.max(...backLinks) - box.top - 6 : 104
-    path = `M${x} ${top}C${x} ${top + 20} ${x} ${y - 20} ${x} ${y}`
+    const top = main.querySelector<HTMLElement>('.bar')!.offsetHeight + 6
+    const y = top + (phone ? 2 : 34)
+    path = `M${x} ${top}C${x} ${top} ${x} ${y} ${x} ${y}`
     prev = [x, y]
   }
 

@@ -1,6 +1,8 @@
 :root {
   color-scheme: light dark;
   --bg: light-dark(#fcfcfa, #11182a);
+  --paper: var(--bg)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6 .8' numOctaves='2' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .45 0 0 0 0 .42 0 1.5 0 0 -.62'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23p)' opacity='.1'/%3E%3C/svg%3E");
   --ink: light-dark(#15191c, #edf3f7);
   --deep: light-dark(#2a489b, #a9bcf7);
   --lake: light-dark(#2a489b, #263f86);
@@ -18,12 +20,12 @@
   min-width: 0;
 }
 html {
+  scroll-padding-top: 84px; /* room for the menu */
   scroll-behavior: smooth;
 }
 body {
   margin: 0;
-  background: var(--bg)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6 .8' numOctaves='2' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .45 0 0 0 0 .42 0 1.5 0 0 -.62'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23p)' opacity='.1'/%3E%3C/svg%3E");
+  background: var(--paper);
   color: var(--ink);
   font:
     500 17px/1.5 'Inter Tight',

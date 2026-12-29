@@ -1,12 +1,24 @@
+import { useEffect, useState } from 'react'
 import { T, useLanguage } from '../language'
-import { PageLink } from '../navigation'
+import { PageLink, usePage } from '../navigation'
 import { Image } from './Image'
+import { StopLinks } from './PageLinks'
 
 export function Header() {
   const { language, setLanguage } = useLanguage()
+  const page = usePage()
+  const [over, setOver] = useState(false) // the page has moved under the menu
+
+  useEffect(() => {
+    const check = () => setOver(scrollY > 8)
+    check()
+    addEventListener('scroll', check, { passive: true })
+    return () => removeEventListener('scroll', check)
+  }, [])
+
   return (
-    <div className="in top">
-      <header>
+    <header className={over ? 'bar over' : 'bar'}>
+      <div className="in menu">
         <nav aria-label="Main">
           <PageLink to="home">
             <Image name="memoji-chin.png" alt="" />
@@ -30,7 +42,8 @@ export function Header() {
             中文
           </button>
         </div>
-      </header>
-    </div>
+      </div>
+      {page !== 'home' && <StopLinks />}
+    </header>
   )
 }

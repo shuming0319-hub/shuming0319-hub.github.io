@@ -3,16 +3,31 @@
   min-height: 470px;
   z-index: 2;
 }
-.top {
-  z-index: 3;
+/* The whole menu stays in view, with the links to the other stops under it. Its edge appears once the page moves. */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--paper);
+  box-shadow:
+    0 1px 0 #0000,
+    0 8px 24px -14px #0000;
+  transition: box-shadow 0.3s ease;
 }
-header {
+.bar.over {
+  box-shadow:
+    0 1px 0 light-dark(#15191c1f, #edf3f726),
+    0 8px 24px -14px light-dark(#15191c59, #000c);
+}
+.bar :is(a, button) {
+  scroll-margin-top: -130px; /* always in view, so focusing one must not move the page */
+}
+.menu {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  padding-top: 18px;
-  position: relative;
-  z-index: 3;
+  padding: 18px 0 8px;
+  margin-bottom: -8px;
 }
 nav {
   display: flex;
@@ -68,7 +83,28 @@ h1 {
 .view:focus {
   outline: none;
 }
-.back,
+.along {
+  display: flex;
+  gap: 28px;
+  font-size: 16px;
+}
+.along a {
+  display: inline-flex;
+  gap: 0.3em;
+  align-items: center;
+  min-height: 40px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.along a:hover {
+  text-decoration: underline;
+}
+.along .on {
+  margin-left: auto;
+}
+.view:not([data-view='home']) :is(a, button) {
+  scroll-margin-top: 44px; /* room for the second row */
+}
 .next a {
   display: inline-flex;
   gap: 0.3em;
@@ -76,18 +112,21 @@ h1 {
   min-height: 44px;
   text-decoration: none;
 }
-.back:hover,
 .next a:hover {
   text-decoration: underline;
 }
-.back {
-  margin-top: 32px;
-  font-size: 18px;
-}
-.back.up {
-  margin-top: -6px;
-}
 @media (max-width: 760px) {
+  html {
+    scroll-padding-top: 104px;
+  }
+  /* Two rows on a phone. The space above them slides away. */
+  .bar {
+    top: -8px;
+  }
+  .menu {
+    padding-bottom: 2px;
+    margin-bottom: -2px;
+  }
   .lang {
     position: absolute;
     right: 0;
@@ -104,23 +143,35 @@ h1 {
   nav a {
     min-height: 36px;
   }
+  .along {
+    gap: 18px;
+    font-size: 15px;
+  }
+  .long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 @media (max-width: 380px) {
   nav {
     column-gap: 16px;
     font-size: 16px;
   }
-  .back.up {
-    font-size: 16px;
-  }
 }
-.back,
 .next {
   position: relative;
   z-index: 3;
 }
 .view:not([data-view='home']) > section:first-of-type {
   padding-top: 44px;
+}
+@media (max-width: 760px) {
+  .view:not([data-view='home']) > section:first-of-type {
+    padding-top: 64px; /* room for the river to cross */
+  }
 }
 .next {
   display: flex;
